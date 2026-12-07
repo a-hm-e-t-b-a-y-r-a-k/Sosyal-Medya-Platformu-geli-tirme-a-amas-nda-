@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>An — Fotoğraf ve Video Paylaş</title>
+  <link rel="stylesheet" href="sytle.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="An ana sayfa"><span class="brand-mark">a</span><span>an<span class="brand-dot">.</span></span></a>
+    <span class="top-note">Güzel anlar burada paylaşılır.</span>
+    <button class="avatar" aria-label="Profil">B</button>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="live-dot"></span> KÜÇÜK ANLAR, GÜZEL HİKÂYELER</div>
+      <h1>Anını <span>paylaş.</span></h1>
+      <p>Fotoğrafını veya videonu ekle, hikâyeni anlat.</p>
+    </section>
+
+    <section class="composer" aria-label="Yeni paylaşım oluştur">
+      <form id="upload-form">
+        <label class="field-label" for="post-title">GÖNDERİ BAŞLIĞI</label>
+        <input id="post-title" class="post-title-input" type="text" maxlength="80" placeholder="Gönderine bir başlık ver…">
+        <label class="field-label caption-label" for="caption">AÇIKLAMA</label>
+        <textarea id="caption" maxlength="280" placeholder="Aklında ne var?" rows="3"></textarea>
+        <div class="field-meta"><span>İstersen paylaşımına kısa bir not ekle.</span><span id="char-count">0 / 280</span></div>
+
+        <label class="dropzone" id="dropzone" for="media-input" tabindex="0">
+          <input id="media-input" type="file" accept="image/*,video/*" multiple hidden>
+          <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg></span>
+          <strong>Fotoğraf veya video ekle</strong>
+          <span class="drop-help">Dosyaları buraya bırak ya da <span class="browse">cihazından seç</span></span>
+          <span class="file-rules">Fotoğraf ve video · En fazla 50 MB / dosya</span>
+        </label>
+
+        <div id="preview-list" class="preview-list" aria-live="polite"></div>
+        <div class="form-bottom">
+          <span class="privacy"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Paylaşımın herkese açık</span>
+          <button class="share-button" id="share-button" type="submit" disabled><span>Paylaş</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="feed-section">
+      <div class="feed-heading"><div><span class="field-label">TOPLULUKTAN</span><h2>Son paylaşımlar</h2></div><span class="feed-count" id="feed-count">0 paylaşım</span></div>
+      <div id="feed" class="feed"><div class="empty-feed"><span>✳</span><p>Henüz paylaşım yok. İlk anı sen paylaş.</p></div></div>
+    </section>
+  </main>
+  <footer><span>an<span class="brand-dot">.</span></span> <span>Anlar biriktikçe güzelleşir.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
